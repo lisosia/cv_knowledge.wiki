@@ -23,8 +23,11 @@ TFLite_Detection_PostProcess は 公式で実装されているカスタムオ�
 
 object detection API において [tfliteフォーマットのモデルをexportしている例](https://github.com/tensorflow/models/blob/6d6cd4ac610c9c2fc679fca4f795ab2587e8674a/research/object_detection/export_tflite_graph_lib_tf2.py#L136)
 
-TFLiteフォーマットとして保存する際に特殊な書き方をすることで、その部分をカスタムオペレータとできる模様
+TFLiteフォーマットとして保存する際に特殊な書き方をすることで、その部分をカスタムオペレータとできる模様  
+SSDModule を
 ```
+class SSDModule(tf.Module):
+  // 略
   @tf.function
   def inference_fn(self, image):
     // 前半部分の略式コード:
@@ -34,6 +37,13 @@ TFLiteフォーマットとして保存する際に特殊な書き方をする�
                                     self._num_classes)(box_encodings,
                                                        class_predictions,
                                                        anchors)[::-1]
+// 略
+    detection_module = SSDModule(pipeline_config, detection_model,
+                                 max_detections, use_regular_nms)
+// 略
+  concrete_function = detection_module.inference_fn.get_concrete_function(
+      tf.TensorSpec(
+          shape=detection_module.input_shape(), dtype=tf.float32, name='input'))
 ```
 
 ```
