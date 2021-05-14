@@ -25,6 +25,11 @@ object detection API において [tfliteフォーマットのモデルをexport
 
 TFLiteフォーマットとして保存する際に特殊な書き方をすることで、その部分をカスタムオペレータとできる模様
 ```
+  @tf.function
+  def inference_fn(self, image):
+    // 前半部分の略式コード:
+    // box_encoddings, class_predictions = xxx(image) // 推論本体
+    // num_anchors, anchors = yyy() // アンカー用意
     return self._get_postprocess_fn(num_anchors,
                                     self._num_classes)(box_encodings,
                                                        class_predictions,
