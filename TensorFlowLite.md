@@ -6,6 +6,9 @@
 TensorFlow Lite はカスタムオペレータ（C++実装）を導入することができる。  
 TFLite_Detection_PostProcess は 公式で実装されているカスタムオペレータの一種。
 
+ドキュメントは https://www.tensorflow.org/lite/guide/ops_custom?hl=ja にあるが、  
+いつも通り理解に苦しむ内容なので、下記内容をすべて読んだ後に読むべし。
+
 ### 実装箇所
 - https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/kernels/detection_postprocess.cc 
 - https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/kernels/register_ref.cc
