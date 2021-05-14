@@ -1,6 +1,5 @@
-# TensorFlow Lite メモ
 
-## カスタムオペレータ TFLite_Detection_PostProcess とは
+# カスタムオペレータ TFLite_Detection_PostProcess とは
 
 ### 概要 
 TensorFlow Lite はカスタムオペレータ（C++実装）を導入することができる。  
