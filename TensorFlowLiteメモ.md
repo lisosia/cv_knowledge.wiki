@@ -40,7 +40,7 @@ class SSDModule(tf.Module):
                                                        class_predictions,
                                                        anchors)[::-1]
 
-    detection_module = SSDModule(pipeline_config, detection_model,
+  detection_module = SSDModule(pipeline_config, detection_model,
                                  max_detections, use_regular_nms)
 
   concrete_function = detection_module.inference_fn.get_concrete_function(
