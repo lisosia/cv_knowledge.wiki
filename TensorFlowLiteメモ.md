@@ -24,7 +24,9 @@ object detection API において [tfliteフォーマットのモデルをexport
 
 TFLiteフォーマットとして保存する際に特殊な書き方をすることで、その部分をカスタムオペレータとできる模様
 
-class SSDModule にて @tf.function inference_fn() を定義。その中で特殊な書き方をしている  
+class SSDModule にて @tf.function inference_fn() を定義。その中で特殊な書き方をしている
+( [doc](https://www.tensorflow.org/api_docs/python/tf/function#args_1) があるがこれだけ読んで理解するのは無理だろう)
+  
 その後 SSDModule#inference_fn.get_concrete_function(...) をエクスポート
 
 ```
