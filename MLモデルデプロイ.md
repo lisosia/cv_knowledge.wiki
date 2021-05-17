@@ -12,5 +12,6 @@
 
 - TensorRT FP16, INT8 https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options
 
-- INT8はcalibrataionが必要. (TensorRTでのcalibrationのやり方を知らないが)
+- INT8はcalibrataionが必要. TensorRTのcalib tableとonnxruntime方式のcalibration両方あるらしい (TensorRTでのcalibrationのやり方を知らないが)
 > ORT_TENSORRT_INT8_CALIBRATION_TABLE_NAME: Specify INT8 calibration table file name. By default the name is “INT8_calibration_table”.
+> ORT_TENSORRT_INT8_USE_NATIVE_CALIBRATION_TABLE: Select what calibration table is used. If 1, native TensorRT generated calibration table is used; if 0, ONNXRUNTIME tool generated calibration table is used. Default value: 0. **Note: Please copy up-to-date calibration table file to
