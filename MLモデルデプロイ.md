@@ -8,7 +8,7 @@
 
 - TensorRT, OpenVINOなど
 
-- quantization あるっぽい https://www.onnxruntime.ai/docs/how-to/quantization.html#quantization-api
+- quantization あるっぽい https://www.onnxruntime.ai/docs/how-to/quantization.html#quantization-api https://www.onnxruntime.ai/docs/how-to/quantization.html
 
 - TensorRT FP16, INT8 https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options
 
