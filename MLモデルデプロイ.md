@@ -8,4 +8,6 @@
 
 TensorRT, OpenVINOなど
 
-[quantization](https://www.onnxruntime.ai/docs/how-to/quantization.html#quantization-api) あるっぽい
+[quantization あるっぽい https://www.onnxruntime.ai/docs/how-to/quantization.html#quantization-api
+
+TensorRT FP16, INT8 https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#enable-fp16-mode-in-tensorrt
