@@ -5,4 +5,7 @@
 ## ONNX Runtime
 
 [Summary of supported Execution Providers](https://www.onnxruntime.ai/docs/reference/execution-providers/#summary-of-supported-execution-providers)
+
 TensorRT, OpenVINOなど
+
+[quantization](https://www.onnxruntime.ai/docs/how-to/quantization.html#quantization-api) あるっぽい
