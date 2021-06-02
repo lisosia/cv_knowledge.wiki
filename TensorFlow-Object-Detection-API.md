@@ -5,10 +5,12 @@ https://github.com/tensorflow/models/tree/master/research/object_detection
 
 host env
 - nvidia driver 450.119.03
+```
 apt purge nvidia-driver-440
 apt purge nvidia*
 apt autremove
 apt install nvidia-driver-450
+```
 - cuda 11.0. install by `apt install nvidia-driver-450`
 
 # centernet to tflite
