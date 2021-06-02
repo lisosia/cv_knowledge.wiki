@@ -12,6 +12,9 @@ pip3 uninstall tensorflow==2.5.0 ( duplicate with tensorflow-gpu )
 sudo docker exec -u root od_api apt-get install -y libgl1-mesa-dev
 
 3. donwload CenterNet MobileNetV2 FPN 512x512 from https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
+
+tflite model の他に saved_model, pipeline.config、checkpoint を含む
+
 4. modify code in /home/tensorflow/.local/lib/python3.6/site-packages/object_detection/export_tflite_graph_lib_tf2.py
 ```
     prediction_dict = self._model.predict(image, None)
