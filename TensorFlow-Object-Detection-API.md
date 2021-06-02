@@ -11,6 +11,10 @@ pip3 uninstall tensorflow==2.5.0 ( duplicate with tensorflow-gpu )
 
 sudo docker exec -u root od_api apt-get install -y libgl1-mesa-dev
 
+export時のエラー解消(参考https://qiita.com/Hiroki-Fujimoto/items/b078bfb680fb710c38c1)  
+pip3 uninstall h5py
+pip3 install h5py==2.10.0
+
 3. donwload CenterNet MobileNetV2 FPN 512x512 from https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
 
 tflite model の他に saved_model, pipeline.config、checkpoint を含む
