@@ -8,7 +8,7 @@ host env
 ```
 apt purge nvidia-driver-440
 apt purge nvidia*
-apt autremove
+apt autoremove
 apt install nvidia-driver-450
 ```
 - cuda 11.0. install by `apt install nvidia-driver-450`
