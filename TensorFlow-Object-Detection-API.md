@@ -21,6 +21,7 @@ tflite model の他に saved_model, pipeline.config、checkpoint を含む
 
 4. modify code in /home/tensorflow/.local/lib/python3.6/site-packages/object_detection/export_tflite_graph_lib_tf2.py
 
+class CenterNetModule の inference_fn() を修正。
 exported model がpostprocessを含まないようにする.
 https://github.com/tensorflow/models/blob/master/research/object_detection/meta_architectures/center_net_meta_arch.py の postprocess()関数を参考に修正. 
 
