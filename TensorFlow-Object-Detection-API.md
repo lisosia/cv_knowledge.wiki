@@ -1,9 +1,9 @@
-検証 ver 0c9253b4a0b34935cf78bd13e6520bbeee2f5f92
-
 Object Detection API
 https://github.com/tensorflow/models/tree/master/research/object_detection
 
-### centernet to tflite
+検証 ver 0c9253b4a0b34935cf78bd13e6520bbeee2f5f92
+
+# centernet to tflite
 
 1. tf2 docker build
 rewrite 2.2.0 -> 2.4.1-gpu and build
