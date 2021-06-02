@@ -3,6 +3,14 @@ https://github.com/tensorflow/models/tree/master/research/object_detection
 
 検証 ver 0c9253b4a0b34935cf78bd13e6520bbeee2f5f92
 
+host env
+- nvidia driver 450.119.03
+apt purge nvidia-driver-440
+apt purge nvidia*
+apt autremove
+apt install nvidia-driver-450
+- cuda 11.0. install by `apt install nvidia-driver-450`
+
 # centernet to tflite
 
 ### 1. tf2 docker build
