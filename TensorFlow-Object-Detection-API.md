@@ -1,0 +1,81 @@
+検証 ver 0c9253b4a0b34935cf78bd13e6520bbeee2f5f92
+
+### centernet to tflite
+
+1. tf2 docker build
+rewrite 2.2.0 -> 2.4.1-gpu and build
+2. in docker pip3 uninstall tensorflow==2.5.0 ( dup with tensorflow-gpu )
+3. donwload CenterNet MobileNetV2 FPN 512x512 from https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
+4. modify code in /home/tensorflow/.local/lib/python3.6/site-packages/object_detection/export_tflite_graph_lib_tf2.py
+```
+    prediction_dict = self._model.predict(image, None)
+    ### RETURN HERE, ADDED ###
+    return (prediction_dict["object_center"],
+            prediction_dict["box/scale"],
+            prediction_dict["box/offset"])
+
+```
+5. modify config
+
+delete
+```
+data_augmentation_options {
+  random_horizontal_flip {
+  }
+}
+```
+mod
+```
+    image_resizer {
+      fixed_shape_resizer {
+        height: 512
+        width: 512
+      }
+    }
+```
+6. export_tflite_graph_lib.py <options>
+```
+python3 export_tflite_graph_tf2.py --nocenternet_include_keypoints --keypoint_label_map_path $P/label_map.txt --output_directory outdir --pipeline_config_path $P/pipeline.config --trained_checkpoint_dir $P/checkpoint/
+```
+
+7. export tflite model (typical procedure)
+
+for normal
+```
+import sys
+saved_model_dir = sys.argv[1]
+
+import tensorflow as tf
+converter = tf.lite.TFLiteConverter.from_saved_model(saved_model_dir)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+tflite_quant_model = converter.convert()
+
+with open("a.tflite", "wb") as f:
+    f.write(tflite_quant_model)
+```
+for full quant
+```
+import sys
+saved_model_dir = sys.argv[1]
+
+import tensorflow as tf
+converter = tf.lite.TFLiteConverter.from_saved_model(saved_model_dir)
+
+import cv2
+import numpy as np
+i = cv2.imread("/host_home/in.jpg")
+i = cv2.resize(i, (512,512))
+i = np.array(i, dtype=np.float32)  # / 128 - 1.0
+def representative_dataset_gen():
+  for _ in range(1):
+    yield [i]
+
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_dataset_gen
+
+tflite_quant_model = converter.convert()
+
+with open("a.tflite", "wb") as f:
+    f.write(tflite_quant_model)
+
+```
