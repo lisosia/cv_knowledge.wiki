@@ -20,6 +20,10 @@ pip3 install h5py==2.10.0
 tflite model の他に saved_model, pipeline.config、checkpoint を含む
 
 4. modify code in /home/tensorflow/.local/lib/python3.6/site-packages/object_detection/export_tflite_graph_lib_tf2.py
+
+exported model がpostprocessを含まないようにする.
+https://github.com/tensorflow/models/blob/master/research/object_detection/meta_architectures/center_net_meta_arch.py の postprocess()関数を参考に修正. 
+
 ```
     prediction_dict = self._model.predict(image, None)
     ### RETURN HERE, ADDED ###
