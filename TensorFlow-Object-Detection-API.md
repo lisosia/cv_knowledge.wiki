@@ -112,3 +112,52 @@ with open("a.tflite", "wb") as f:
     f.write(tflite_quant_model)
 
 ```
+
+---
+
+以下メモ
+
+benckmark_model バイナリでベンチマーク
+
+```
+# 量子化なしモデル centernet-512
+==============Summary of All Runs w/ Different Performance Options==============
+cpu w/ 4 threads (xnnpack): count=50 first=35016 curr=34532 min=34362 max=36808 avg=35320.2 std=706
+cpu w/ 2 threads (xnnpack): count=50 first=55263 curr=54239 min=53375 max=61278 avg=55636.5 std=1808
+cpu w/ 1 threads (xnnpack): count=50 first=97311 curr=93708 min=91907 max=97311 avg=93288.5 std=1305
+          cpu w/ 4 threads: count=50 first=1220575 curr=1316147 min=1218909 max=1393287 avg=1.28101e+06 std=52742
+          cpu w/ 2 threads: count=50 first=2364444 curr=2342058 min=2315876 max=2427485 avg=2.36269e+06 std=30547
+          cpu w/ 1 threads: count=33 first=4574612 curr=4710048 min=4571254 max=4724631 avg=4.62886e+06 std=40813
+               gpu-default: count=33 first=4634984 curr=4578466 min=4571416 max=4739880 avg=4.63061e+06 std=35466
+
+# 量子化
+==============Summary of All Runs w/ Different Performance Options==============
+cpu w/ 4 threads (xnnpack): count=50 first=1303811 curr=1394895 min=1303213 max=1549460 avg=1.41305e+06 std=53497
+cpu w/ 2 threads (xnnpack): count=50 first=2489959 curr=2495503 min=2481272 max=2597536 avg=2.5322e+06 std=33391
+cpu w/ 1 threads (xnnpack): count=31 first=4929642 curr=5086501 min=4899967 max=5092619 avg=4.97023e+06 std=66207
+          cpu w/ 4 threads: count=50 first=1283003 curr=1410736 min=1281193 max=1439219 avg=1.33212e+06 std=58438
+          cpu w/ 2 threads: count=50 first=2594396 curr=2580371 min=2560113 max=2668763 avg=2.57819e+06 std=19768
+          cpu w/ 1 threads: count=30 first=5019733 curr=5080499 min=4903670 max=5105044 avg=5.0009e+06 std=60454
+               gpu-default: count=30 first=5045491 curr=4912109 min=4912109 max=5176342 avg=5.02367e+06 std=54849
+```
+
+--- 
+
+- [ここ](https://software.intel.com/content/www/us/en/develop/articles/intel-optimization-for-tensorflow-installation-guide.html#inpage-nav-6) からとべるdockerで推論してみた => 同じく遅い
+
+同じような結果. "Intel Containers at docker.com" 2.4.0-mkl 2.4.0-ubuntu-20.04
+
+- 原因らしきもの
+
+- INT8はx86ように最適化されていない. ただXNNPACK有効なら、ついでで float演算ははやくなっている、とのこと
+https://github.com/tensorflow/tensorflow/issues/40183#issuecomment-641754983
+
+> My suggestion for all is to run the tflite model on arm platform since that's what tflite models are optimized for. If you are benchmarking a tflite model against a CPU graph model is not ideal.
+
+> TFLite on x86 CPUs may not have been fully optimized for quantized models. But w/ XNNPACK delegate, as mentioned in #40183 (comment), will deliver significant x86 performance improvements for float models.
+
+- Ruy有効化でx86ではやくなるかも https://github.com/tensorflow/tensorflow/issues/40183#issuecomment-641973106
+
+- というかそもそもアーキ的に、int演算は早くないらしい, 2018/8/ 情報
+https://github.com/tensorflow/tensorflow/issues/21698#issuecomment-414764709
+This is likely because quantized int requires an arm neon to be faster than float. On a PC (which is what I assume you are running on, float is likely better). This is because quantized int relies on special instructions that have not been emphasized on intel x86_64.
