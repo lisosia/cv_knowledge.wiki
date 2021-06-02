@@ -6,8 +6,10 @@ https://github.com/tensorflow/models/tree/master/research/object_detection
 # centernet to tflite
 
 ### 1. tf2 docker build
-rewrite 2.2.0 -> 2.4.1-gpu and build
-
+rewrite 2.2.0 -> 2.4.1-gpu and build then build
+```
+docker build -f research/object_detection/dockerfiles/tf2/Dockerfile -t od .
+```
 ### 2. fix docker container 
 
 pip3 uninstall tensorflow==2.5.0 ( duplicate with tensorflow-gpu )
