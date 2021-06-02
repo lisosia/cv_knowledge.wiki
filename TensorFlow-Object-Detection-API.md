@@ -4,7 +4,13 @@
 
 1. tf2 docker build
 rewrite 2.2.0 -> 2.4.1-gpu and build
-2. in docker pip3 uninstall tensorflow==2.5.0 ( dup with tensorflow-gpu )
+
+2. fix docker container 
+
+pip3 uninstall tensorflow==2.5.0 ( duplicate with tensorflow-gpu )
+
+sudo docker exec -u root od_api apt-get install -y libgl1-mesa-dev
+
 3. donwload CenterNet MobileNetV2 FPN 512x512 from https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
 4. modify code in /home/tensorflow/.local/lib/python3.6/site-packages/object_detection/export_tflite_graph_lib_tf2.py
 ```
@@ -17,14 +23,14 @@ rewrite 2.2.0 -> 2.4.1-gpu and build
 ```
 5. modify config
 
-delete
+delete (keypoint系のaugなので一応消す. 不要かも)
 ```
 data_augmentation_options {
   random_horizontal_flip {
   }
 }
 ```
-mod
+modify to use fixed_shapre_resizer
 ```
     image_resizer {
       fixed_shape_resizer {
