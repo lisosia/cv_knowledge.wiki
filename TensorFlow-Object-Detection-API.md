@@ -16,7 +16,7 @@ apt install nvidia-driver-450
 # centernet to tflite
 
 ### 1. tf2 docker build
-rewrite 2.2.0 -> 2.4.1-gpu and then build
+rewrite Dockerfile `2.2.0 -> 2.4.1-gpu` and then build
 ```
 docker build -f research/object_detection/dockerfiles/tf2/Dockerfile -t od .
 ```
