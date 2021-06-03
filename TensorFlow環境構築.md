@@ -13,7 +13,7 @@ TF Versionは、Nvidia Driver Version, CUDA versionの制約があるので、
 
 1. 使いたい tf ver を決める
 2. [テスト済みのビルド設定](https://www.tensorflow.org/install/source?hl=ja#gpu_support_2) で tf vers に対応する cuda ver を調べる. XX.Y の Yの桁まで重要.
-3. [Table 3. CUDA Toolkit and Corresponding Driver Versions](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) を見て、cuda version に対応する driver をいれる。最新のを入れるより、ピッタリものを入れるほうが無難だと思われる(CUDA 11.0だったら Driver 450.X)  
+3. [Table 3. CUDA Toolkit and Corresponding Driver Versions](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) を見て、cuda version に対応する driver をいれる。最新のを入れるより、ピッタリものを入れるほうが無難だと思われる(例えばCUDA 11.0だったら Driver 450.X)  
 ※Driver Versionは 400系/450系/455系/460系/... と大別される
 4. apt で目的の driver ver をいれる. 以下の例は455.Xを入れたい場合
 ```
