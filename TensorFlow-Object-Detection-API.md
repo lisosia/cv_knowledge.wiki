@@ -72,6 +72,7 @@ python3 export_tflite_graph_tf2.py --nocenternet_include_keypoints --keypoint_la
 ```
 
 ### 7. export tflite model (this is same as typical procedure)
+reference https://www.tensorflow.org/lite/performance/post_training_quantization?hl=ja
 
 for normal
 ```
@@ -80,7 +81,7 @@ saved_model_dir = sys.argv[1]
 
 import tensorflow as tf
 converter = tf.lite.TFLiteConverter.from_saved_model(saved_model_dir)
-converter.optimizations = [tf.lite.Optimize.DEFAULT]
+# converter.optimizations = [tf.lite.Optimize.DEFAULT]
 tflite_quant_model = converter.convert()
 
 with open("a.tflite", "wb") as f:
